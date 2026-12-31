@@ -1,3 +1,4 @@
+
 /* =========================
    PENGATURAN ADMIN
    ========================= */
@@ -142,26 +143,6 @@ function pilihTiket(jumlah) {
 
 
 /* =========================
-   ID PENDAFTARAN
-   ========================= */
-
-function buatIDPendaftaran() {
-
-    let nomor = parseInt(
-        localStorage.getItem("nomorPendaftaran") || "0",
-        10
-    );
-
-    nomor++;
-
-    localStorage.setItem("nomorPendaftaran", nomor);
-
-    return "202716" + String(nomor).padStart(3, "0");
-
-}
-
-
-/* =========================
    VALIDASI DATA PESERTA
    ========================= */
 
@@ -173,13 +154,10 @@ function kePembayaran() {
         return;
     }
 
+    // ID sekarang dibuat oleh Google Apps Script.
+    // Tidak lagi menggunakan localStorage.
+
     daftarID = [];
-
-    for (let i = 1; i <= jumlahTiket; i++) {
-
-        daftarID.push(buatIDPendaftaran());
-
-    }
 
     document.getElementById("halamanData").style.display = "none";
 
@@ -279,7 +257,7 @@ async function ambilDataPeserta() {
 
         peserta.push({
 
-            id: daftarID[i - 1],
+            // ID akan diberikan oleh Google Apps Script.
 
             nama: document.querySelector(
                 `[name="nama${i}"]`
@@ -495,6 +473,10 @@ async function simpanKeSpreadsheet(metode) {
             return false;
 
         }
+
+        // MENERIMA ID RESMI DARI GOOGLE APPS SCRIPT.
+
+        daftarID = hasil.daftarID;
 
         return true;
 
